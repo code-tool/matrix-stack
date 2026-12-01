@@ -39,7 +39,7 @@ func (s *TemplateGoldenTest) TestContainerGoldenTestDefaults() {
 	var output string
 	if s.AllowEmpty {
 		var err error
-		output, err = helm.RenderTemplateE(s.T(), options, s.ChartPath, s.Release, s.Templates)
+		output, err = helm.RenderTemplateContextE(s.T(), s.T().Context(), options, s.ChartPath, s.Release, s.Templates)
 		if err != nil {
 			s.Require().True(
 				strings.Contains(err.Error(), "could not find template"),
@@ -48,7 +48,7 @@ func (s *TemplateGoldenTest) TestContainerGoldenTestDefaults() {
 			output = ""
 		}
 	} else {
-		output = helm.RenderTemplate(s.T(), options, s.ChartPath, s.Release, s.Templates)
+		output = helm.RenderTemplateContext(s.T(), s.T().Context(), options, s.ChartPath, s.Release, s.Templates)
 	}
 
 	s.IgnoredLines = append(s.IgnoredLines, `\s+helm.sh/chart:\s+.*`)

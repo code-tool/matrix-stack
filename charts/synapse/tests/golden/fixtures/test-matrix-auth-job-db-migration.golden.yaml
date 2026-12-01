@@ -15,7 +15,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: db-migration
-          image: ghcr.io/element-hq/matrix-authentication-service:1.25.1
+          image: ghcr.io/element-hq/matrix-authentication-service:1.30.0
           imagePullPolicy: IfNotPresent
           env:
             - name: "MAS_CONFIG"
