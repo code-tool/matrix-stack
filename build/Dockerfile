@@ -1,4 +1,4 @@
-ARG SYNAPSE_PKG_VER="v1.160.0"
+ARG SYNAPSE_PKG_VER="v1.164.2"
 ARG PYTHON_PKG_VER="3.13"
 
 # stage 1 : build pip

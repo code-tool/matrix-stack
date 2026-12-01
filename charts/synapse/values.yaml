@@ -26,8 +26,8 @@ synapse:
     repository: "ghcr.io/code-tool/matrix-stack/synapse"
     # this is patched version of mainstream synamse
     # please find patches by link: https://github.com/code-tool/matrix-stack/tree/main/build
-    # also this ghcr contains synapse:v1.157.0-e2e-optimized with e2e_room_key query patches
-    tag: "v1.160.0"
+    # also this ghcr contains synapse:v1.164.2-e2e-optimized with e2e_room_key query patches
+    tag: "v1.164.2"
     pullPolicy: IfNotPresent
   disablePgBouncerForStreamWriters: false
   nodeSelector: {}
@@ -394,8 +394,6 @@ experimentalFeatures:
     admin_token: NOT-CONFIGURED
   msc3266:
     enabled: false
-  msc4222:
-    enabled: false
   # msc4308 will be enabled with msc4306
   msc4306:
     enabled: false
@@ -540,6 +538,7 @@ ingress:
     - '/_matrix/client/(r0|v3|unstable)/account/whoami'
     - '/_matrix/client/(r0|v3|unstable)/account/deactivate'
     - '/_matrix/client/versions'
+    - '/_matrix/client/(v1|unstable/org\.matrix\.msc2965)/auth_metadata$'
     - '/_matrix/client/(api/v1|r0|v3|unstable)/account/3pid'
     - '/_matrix/client/(api/v1|r0|v3|unstable)/account/whoami'
     - '/_matrix/client/(api/v1|r0|v3|unstable)/sync'
