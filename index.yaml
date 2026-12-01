@@ -820,6 +820,15 @@ entries:
   synapse:
   - apiVersion: v2
     appVersion: 1.160.0
+    created: "2026-12-01T08:10:31.380710166Z"
+    description: matrix synapse kubernetes deployment
+    digest: 203731d1ce168052d8535f113b8dcb6c9b3ef6585efbbe263422b72707dae2d9
+    name: synapse
+    urls:
+    - https://github.com/code-tool/matrix-stack/releases/download/synapse-3.11.0/synapse-3.11.0.tgz
+    version: 3.11.0
+  - apiVersion: v2
+    appVersion: 1.160.0
     created: "2026-12-01T07:39:12.946592874Z"
     description: matrix synapse kubernetes deployment
     digest: 5469b999ca24508d83a81c116fd88795d4e8dab21e23d0add53235c16705a2b6
@@ -2714,4 +2723,4 @@ entries:
     urls:
     - https://github.com/code-tool/matrix-stack/releases/download/webhook-0.0.2/webhook-0.0.2.tgz
     version: 0.0.2
-generated: "2026-12-01T07:39:12.947003066Z"
+generated: "2026-12-01T08:10:31.381311569Z"
