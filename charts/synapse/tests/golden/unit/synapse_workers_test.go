@@ -60,6 +60,46 @@ func TestGoldenSynapseSecretDisablePgBouncerForStreamWriters(t *testing.T) {
 	})
 }
 
+// TestGoldenSynapseSecretAutoJoinRoomsDisabled verifies that auto_join_rooms
+// settings are omitted when synapse.autoJoinRooms.enabled is false.
+func TestGoldenSynapseSecretAutoJoinRoomsDisabled(t *testing.T) {
+	t.Parallel()
+
+	chartPath, err := filepath.Abs("../../..")
+	require.NoError(t, err)
+
+	suite.Run(t, &golden.TemplateGoldenTest{
+		ChartPath:      chartPath,
+		Release:        "golden-file-test",
+		Namespace:      "test-namespace",
+		GoldenFileName: "test-synapse-secret-auto-join-disabled",
+		Templates:      []string{"templates/synapse-secret.yaml"},
+		SetValues:      map[string]string{"synapse.autoJoinRooms.enabled": "false"},
+	})
+}
+
+// TestGoldenSynapseSecretSearchDisabled verifies that room list search,
+// user directory and auto-join room autocreation can be switched off.
+func TestGoldenSynapseSecretSearchDisabled(t *testing.T) {
+	t.Parallel()
+
+	chartPath, err := filepath.Abs("../../..")
+	require.NoError(t, err)
+
+	suite.Run(t, &golden.TemplateGoldenTest{
+		ChartPath:      chartPath,
+		Release:        "golden-file-test",
+		Namespace:      "test-namespace",
+		GoldenFileName: "test-synapse-secret-search-disabled",
+		Templates:      []string{"templates/synapse-secret.yaml"},
+		SetValues: map[string]string{
+			"synapse.enable_room_list_search":  "false",
+			"synapse.user_directory_enabled":   "false",
+			"synapse.autoJoinRooms.autocreate": "false",
+		},
+	})
+}
+
 // TestGoldenSynapseService covers all worker services with default values.
 func TestGoldenSynapseService(t *testing.T) {
 	t.Parallel()
