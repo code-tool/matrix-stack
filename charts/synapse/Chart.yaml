@@ -1,5 +1,9 @@
 apiVersion: v2
-appVersion: 1.160.0
+appVersion: 1.164.2
 description: matrix synapse kubernetes deployment
 name: synapse
-version: 3.12.0
+version: 3.12.1
+sources:
+  - https://github.com/element-hq/synapse
+  - https://github.com/element-hq/matrix-authentication-service
+  - https://github.com/etkecc/ketesa
