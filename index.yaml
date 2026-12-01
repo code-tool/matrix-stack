@@ -819,6 +819,19 @@ entries:
     version: 0.0.1
   synapse:
   - apiVersion: v2
+    appVersion: 1.164.2
+    created: "2026-12-01T08:32:30.326334599Z"
+    description: matrix synapse kubernetes deployment
+    digest: c431401801991667ee98bcf556fc9e4a9097db9bb25d8cd9bd9c311293e5ec57
+    name: synapse
+    sources:
+    - https://github.com/element-hq/synapse
+    - https://github.com/element-hq/matrix-authentication-service
+    - https://github.com/etkecc/ketesa
+    urls:
+    - https://github.com/code-tool/matrix-stack/releases/download/synapse-3.12.1/synapse-3.12.1.tgz
+    version: 3.12.1
+  - apiVersion: v2
     appVersion: 1.160.0
     created: "2026-12-01T08:12:25.512087999Z"
     description: matrix synapse kubernetes deployment
@@ -2732,4 +2745,4 @@ entries:
     urls:
     - https://github.com/code-tool/matrix-stack/releases/download/webhook-0.0.2/webhook-0.0.2.tgz
     version: 0.0.2
-generated: "2026-12-01T08:12:25.512925611Z"
+generated: "2026-12-01T08:32:30.327057399Z"
