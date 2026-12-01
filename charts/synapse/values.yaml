@@ -629,7 +629,7 @@ admin:
     annotations: {}
   image:
     repository: "ghcr.io/etkecc/ketesa"
-    tag: "v1.5.1"
+    tag: "v1.5.2"
     pullPolicy: IfNotPresent
   replicas: 1
   resources: {}
@@ -658,7 +658,7 @@ envoyProxy:
     # maxUnavailable: 1
   image:
     repository: envoyproxy/envoy
-    tag: v1.38.5
+    tag: v1.38.9
     pullPolicy: IfNotPresent
   resources: {}
   #  limits:
@@ -854,7 +854,7 @@ wellKnown:
     annotations: {}
   image:
     repository: nginx
-    tag: 1.30.7
+    tag: 1.30.8
   resources:
     requests:
       cpu: 20m
