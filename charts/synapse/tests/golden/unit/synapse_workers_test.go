@@ -100,6 +100,23 @@ func TestGoldenSynapseSecretSearchDisabled(t *testing.T) {
 	})
 }
 
+// TestGoldenSynapseSecretMSC4028 verifies experimentalFeatures.msc4028.
+func TestGoldenSynapseSecretMSC4028(t *testing.T) {
+	t.Parallel()
+
+	chartPath, err := filepath.Abs("../../..")
+	require.NoError(t, err)
+
+	suite.Run(t, &golden.TemplateGoldenTest{
+		ChartPath:      chartPath,
+		Release:        "golden-file-test",
+		Namespace:      "test-namespace",
+		GoldenFileName: "test-synapse-secret-msc4028",
+		Templates:      []string{"templates/synapse-secret.yaml"},
+		SetValues:      map[string]string{"experimentalFeatures.msc4028.enabled": "true"},
+	})
+}
+
 // TestGoldenSynapseService covers all worker services with default values.
 func TestGoldenSynapseService(t *testing.T) {
 	t.Parallel()

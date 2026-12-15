@@ -394,8 +394,11 @@ experimentalFeatures:
     admin_token: NOT-CONFIGURED
   msc3266:
     enabled: false
-  # msc4308 will be enabled with msc4306
+  # thred subscription
   msc4306:
+    enabled: false
+  # push all encrypted events to clients
+  msc4028:
     enabled: false
 
 ingress:
