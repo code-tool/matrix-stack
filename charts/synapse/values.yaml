@@ -7,16 +7,27 @@ synapse:
   allow_profile_lookup_over_federation: false
   allow_device_name_lookup_over_federation: false
   search_all_users: false
+  # user_directory.enabled
+  user_directory_enabled: true
+  enable_room_list_search: true
   allow_public_rooms_over_federation: false
   # The maximum allowed duration by which sent events can be delayed, as per MSC4140.
   max_event_delay_duration: ''  # 24h
+  # Rooms new users are automatically joined to (auto_join_rooms).
+  # Set enabled: false to disable auto-join completely.
+  autoJoinRooms:
+    enabled: true
+    # autocreate_auto_join_rooms: create the rooms if they don't exist
+    autocreate: true
+    # Empty list defaults to "#general:<serverName>" for backwards compatibility.
+    rooms: []
   # cfg --
   image:
     repository: "ghcr.io/code-tool/matrix-stack/synapse"
     # this is patched version of mainstream synamse
     # please find patches by link: https://github.com/code-tool/matrix-stack/tree/main/build
-    # also this ghcr contains synapse:v1.157.0-e2e-optimized with e2e_room_key query patches
-    tag: "v1.157.2"
+    # also this ghcr contains synapse:v1.164.2-e2e-optimized with e2e_room_key query patches
+    tag: "v1.164.2"
     pullPolicy: IfNotPresent
   disablePgBouncerForStreamWriters: false
   nodeSelector: {}
@@ -221,7 +232,7 @@ synapse:
   pgbouncer:
     image:
       repository: "ghcr.io/icoretech/pgbouncer-docker"
-      tag: "1.24.1"
+      tag: "1.25.2"
       pullPolicy: IfNotPresent
     replicas: 2
     # set thish gt 0 if you want to enable serveice sessionAffinity by ClientIP
@@ -276,7 +287,7 @@ synapse:
     connect_timeout: 10
     image:
       repository: prometheuscommunity/pgbouncer-exporter
-      tag: v0.12.0
+      tag: v0.12.1
       pullPolicy: IfNotPresent
     log:
       # debug, info, warn, error
@@ -383,13 +394,15 @@ experimentalFeatures:
     admin_token: NOT-CONFIGURED
   msc3266:
     enabled: false
-  msc4222:
-    enabled: false
-  # msc4308 will be enabled with msc4306
+  # thred subscription
   msc4306:
+    enabled: false
+  # push all encrypted events to clients
+  msc4028:
     enabled: false
 
 ingress:
+  enabled: true
   secretName: ''
   commonAnnotations:
     nginx.org/client-max-body-size: "50m"
@@ -467,6 +480,10 @@ ingress:
   # to httpd-quarantined-media-changes envoy cluster
   quarantineMediaChangesRoutes:
     - '/_synapse/admin/v1/quarantine_media/.*'
+    - '/_synapse/admin/v1/room/.*/media/quarantine$'
+    - '/_synapse/admin/v1/user/.*/media/quarantine$'
+    - '/_synapse/admin/v1/media/quarantine/.*'
+    - '/_synapse/admin/v1/media/unquarantine/.*'
 
   # was clientReaderStickyRoutes
   # to httpd-sync-user-ring-hash envoy cluster
@@ -519,10 +536,12 @@ ingress:
     - '/_matrix/client/(v1|unstable)/rooms/.*/relations/.*'
     - '/_matrix/client/v1/rooms/.*/threads'
     - '/_matrix/client/unstable/im\.nheko\.summary/summary/.*'
+    - '/_matrix/client/v1/room_summary/.*'
     - '/_matrix/client/(r0|v3|unstable)/account/3pid'
     - '/_matrix/client/(r0|v3|unstable)/account/whoami'
     - '/_matrix/client/(r0|v3|unstable)/account/deactivate'
     - '/_matrix/client/versions'
+    - '/_matrix/client/(v1|unstable/org\.matrix\.msc2965)/auth_metadata$'
     - '/_matrix/client/(api/v1|r0|v3|unstable)/account/3pid'
     - '/_matrix/client/(api/v1|r0|v3|unstable)/account/whoami'
     - '/_matrix/client/(api/v1|r0|v3|unstable)/sync'
@@ -579,7 +598,7 @@ ingress:
     #- '/_matrix/client/(api/v1|r0|v3|unstable)/logout(/all)?$'
     #- '/_matrix/client/(r0|v3|unstable)/refresh$'
     # ??
-    - '/_matrix/client/(.*)/(login|logout|refresh)'
+    - '/_matrix/client/(.*)/(login|logout|refresh).*'
 
 gatewayApi:
   enabled: false
@@ -612,7 +631,7 @@ admin:
     annotations: {}
   image:
     repository: "ghcr.io/etkecc/ketesa"
-    tag: "v1.3.0"
+    tag: "v1.5.2"
     pullPolicy: IfNotPresent
   replicas: 1
   resources: {}
@@ -641,7 +660,7 @@ envoyProxy:
     # maxUnavailable: 1
   image:
     repository: envoyproxy/envoy
-    tag: v1.37.5
+    tag: v1.38.9
     pullPolicy: IfNotPresent
   resources: {}
   #  limits:
@@ -686,7 +705,7 @@ matrixAuthentication:
     # maxUnavailable: 1
   image:
     repository: ghcr.io/element-hq/matrix-authentication-service
-    tag: 1.21.0
+    tag: 1.30.0
     pullPolicy: IfNotPresent
   resources: {}
   #  limits:
@@ -821,6 +840,7 @@ wellKnown:
     annotations:
       cloud.google.com/neg: '{"ingress":false}'
   ingress:
+    enabled: true
     commonAnnotations:
       nginx.ingress.kubernetes.io/use-regex: "true"
     annotations: {}
@@ -836,7 +856,7 @@ wellKnown:
     annotations: {}
   image:
     repository: nginx
-    tag: 1.28.3
+    tag: 1.30.8
   resources:
     requests:
       cpu: 20m

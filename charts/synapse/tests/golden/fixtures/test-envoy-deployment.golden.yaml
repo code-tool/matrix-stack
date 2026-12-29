@@ -24,12 +24,12 @@ spec:
         app: synapse
         component: synapse-client-reader-envoy
       annotations:
-        checksum/config: 9d638ffa8fe8adfd5d59a0178fdb455821ac57f2f3e1f217d20d4dd78cafd53f
+        checksum/config: a5a48efbab387c4ad7f55aac84786e54ea97a0b2066da653101d01f74db8b29a
     spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: envoy
-          image: envoyproxy/envoy:v1.37.4
+          image: envoyproxy/envoy:v1.38.9
           imagePullPolicy: IfNotPresent
           args:
             - -c

@@ -6,15 +6,20 @@ metadata:
   name: well-known
 spec:
   parentRefs:
-    - name: matrix-gateway
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: matrix-gateway
       namespace: gateway-system
   hostnames:
     - NOT-CONFIGURED
   rules:
     - matches:
         - path:
-            type: RegularExpression
-            value: /\.well-known/matrix
+            type: PathPrefix
+            value: /.well-known/matrix
       backendRefs:
-        - name: well-known
+        - group: ""
+          kind: Service
+          name: well-known
           port: 80
+          weight: 1
